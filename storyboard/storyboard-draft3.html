@@ -1,0 +1,299 @@
+<title>Tech Vertical Pitch Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a reel. Header, to-scale timeline, then one block per scene. Capability scenes show their three screens side by side
+   (chapter title, offerings, credentials): the same rhythm five times, so the story is easy to follow without a voiceover. */
+:root {
+  --bg: #f3f5fa; --surface: #ffffff; --fg: #121a2b; --muted: #556079; --line: #d9dfeb; --chip: #e6ebf4;
+  /* video frame palette, from the deck's KPMG_MAR theme; identical in both themes */
+  --navy: #00338d; --ink: #0c233c; --cobalt: #1e49e2; --sky: #00b8f5; --purple: #7213ea; --pink: #fd349c; --white: #ffffff;
+  --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --body: "Inter", Arial, system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0a1120; --surface: #111b2e; --fg: #e8edf7; --muted: #9aa6bf; --line: #233149; --chip: #1a2740; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #0a1120; --surface: #111b2e; --fg: #e8edf7; --muted: #9aa6bf; --line: #233149; --chip: #1a2740; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); }
+.wrap { max-width: 1160px; margin: 0 auto; padding-block: 40px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(34px, 6vw, 56px); letter-spacing: .01em; }
+h2 { font-size: 28px; }
+p { margin: 0; }
+.eyebrow { font: 600 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+header { display: grid; gap: 14px; }
+.lede { font-size: 18px; max-width: 66ch; }
+.specs { display: flex; flex-wrap: wrap; gap: 8px; }
+.specs span { background: var(--chip); border-radius: 4px; padding: 4px 10px; font-size: 13px; }
+
+.timeline { display: grid; gap: 8px; }
+.bar { display: flex; height: 44px; border-radius: 6px; overflow: hidden; }
+.bar a { display: grid; place-items: center; color: var(--white); text-decoration: none; font: 700 14px var(--display); border-right: 1px solid rgba(255,255,255,.35); min-width: 0; overflow: hidden; white-space: nowrap; }
+.bar a:last-child { border-right: 0; }
+.bar a:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px; }
+.ticks { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+.scenes { display: grid; gap: 22px; }
+.scene { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 16px; }
+.scene-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.scene-top h3 { font: 700 26px/1.1 var(--display); margin: 0; }
+.time { font-size: 13px; color: var(--muted); }
+.beats { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.beats.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.beats.one { grid-template-columns: minmax(0, 560px); }
+@media (max-width: 820px) { .beats, .beats.two { grid-template-columns: 1fr; } }
+figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+figcaption { font-size: 13.5px; display: grid; gap: 2px; }
+figcaption .hold { font: 500 12px var(--mono); color: var(--muted); }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 0; font-size: 14px; }
+dt { color: var(--muted); }
+dd { margin: 0; min-width: 0; }
+
+/* 16:9 frames, drawn in the video's palette. Type sizes follow the reading rules: titles >= 7% of frame width, labels >= 3.2%. */
+.frame { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 6px; overflow: hidden; background: var(--navy); color: var(--white); container-type: inline-size; font-family: var(--display); }
+.frame .safe { position: absolute; inset: 8% 7%; display: grid; }
+.frame .logo { position: absolute; right: 4%; top: 6%; font: 700 3.6cqw var(--display); letter-spacing: .06em; }
+.frame .chap { position: absolute; left: 7%; top: 7%; font: 600 2.6cqw var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--sky); }
+.f-ink { background: var(--ink); }
+.big { font-size: 8cqw; line-height: .98; font-weight: 700; }
+.mid { font-size: 5.6cqw; line-height: 1.02; font-weight: 700; }
+.line { font: 500 3.4cqw/1.25 var(--body); }
+.sky { color: var(--sky); }
+.num { font-size: 15cqw; font-weight: 700; line-height: .85; color: var(--sky); }
+
+/* opening stack */
+.stack { align-content: center; gap: 1.3cqw; padding: 0 12%; }
+.layer { border-radius: .8cqw; padding: 1.5cqw 2.2cqw; font-size: 3.6cqw; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; }
+.layer small { font: 600 2.4cqw var(--body); opacity: .85; text-transform: uppercase; letter-spacing: .1em; }
+.l1 { background: var(--cobalt); } .l2 { background: #2a5be8; } .l3 { background: #0f57c9; } .l4 { background: var(--purple); }
+.trust { position: absolute; inset: 8% 6%; border: .6cqw solid var(--sky); border-radius: 1.6cqw; }
+.trust span { position: absolute; top: -2.6cqw; left: 3cqw; background: var(--navy); padding: 0 1cqw; font-size: 3.4cqw; color: var(--sky); font-weight: 700; }
+
+/* offerings screen: one short label per tile, revealed one at a time */
+.tiles { display: grid; gap: 1.6cqw; align-content: center; margin-top: 6cqw; }
+.tiles.c2 { grid-template-columns: repeat(2, 1fr); }
+.tiles.c3 { grid-template-columns: repeat(3, 1fr); }
+.tile { background: rgba(255,255,255,.12); border-left: .8cqw solid var(--sky); padding: 1.8cqw 2cqw; font: 700 4cqw/1.02 var(--display); }
+.tile small { display: block; margin-top: .8cqw; font: 500 2.4cqw/1.2 var(--body); opacity: .85; }
+.tile.hot { border-left-color: var(--pink); }
+.wall { display: flex; flex-wrap: wrap; gap: 1.2cqw 1.6cqw; align-content: center; margin-top: 6cqw; }
+.wall span { font: 600 3.2cqw var(--body); opacity: .92; }
+.wall span:nth-child(3n+1) { color: var(--sky); }
+
+/* credentials screen */
+.creds { display: flex; flex-wrap: wrap; gap: 1.6cqw; align-content: center; justify-content: center; }
+.cred { background: var(--white); color: var(--navy); border-radius: .6cqw; padding: 1cqw 2.4cqw; font: 700 4.6cqw var(--display); }
+.creds-head { position: absolute; left: 7%; right: 7%; top: 16%; text-align: center; }
+
+.logos { grid-template-columns: repeat(7, 1fr); gap: 1.4cqw; align-content: center; padding: 0 2%; margin-top: 5cqw; }
+.logos i { aspect-ratio: 2.2; border-radius: .6cqw; background: rgba(255,255,255,.16); }
+.logos i.on { background: var(--white); }
+
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 12px; align-content: start; }
+.card ol, .card ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.card li b { font-weight: 600; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.tablewrap { overflow-x: auto; }
+footer { font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) { .bar a { transition: filter .15s; } .bar a:hover { filter: brightness(1.15); } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">KPMG Middle East · Technology · capability video · draft 3</div>
+    <h1>The Stack: one vertical, every layer</h1>
+    <p class="lede">A two-minute video for leadership on what the Technology vertical does. It has no voiceover, just on-screen titles over a royalty-free music track. Each of the five capabilities is one chapter of three screens: what it is, what we offer, and who we've done it for.</p>
+    <div class="specs"><span class="mono">2:06</span><span>16:9 · 1080p MP4</span><span>Titles only · no voiceover</span><span>Royalty-free music, cuts on the beat</span><span>KPMG_MAR palette from the deck</span><span>Source: TEch Services 1.pptx</span></div>
+  </header>
+
+  <section class="timeline" aria-label="Timeline, to scale">
+    <div class="bar">
+      <a href="#s1" style="flex:5;background:#0c233c" title="Open">Open</a>
+      <a href="#s2" style="flex:8;background:#00338d" title="The stack">Stack</a>
+      <a href="#s3" style="flex:20;background:#1e49e2" title="01 Shape">01 Shape</a>
+      <a href="#s4" style="flex:20;background:#2a5be8" title="02 Data &amp; AI">02 Data &amp; AI</a>
+      <a href="#s5" style="flex:20;background:#0f57c9" title="03 Run">03 Run</a>
+      <a href="#s6" style="flex:20;background:#7213ea" title="04 Connect">04 Connect</a>
+      <a href="#s7" style="flex:20;background:#0091c2" title="05 Protect">05 Protect</a>
+      <a href="#s8" style="flex:7;background:#0c233c" title="Alliances">Partners</a>
+      <a href="#s9" style="flex:6;background:#c2186f" title="Close">End</a>
+    </div>
+    <div class="ticks mono"><span>0:00</span><span>0:30</span><span>1:00</span><span>1:30</span><span>2:06</span></div>
+  </section>
+
+  <section class="scenes">
+    <article class="scene" id="s1">
+      <div class="scene-top"><h3>Open</h3><span class="time mono">0:00–0:05</span></div>
+      <div class="beats one"><figure>
+        <div class="frame f-ink"><div class="safe" style="align-content:center"><div class="big">Every client conversation<br>is now a <span class="sky">technology</span> conversation.</div></div><div class="logo">KPMG</div></div>
+        <figcaption><span class="hold">5s</span>The line builds in two halves on the beat, and "technology" lands last.</figcaption>
+      </figure></div>
+    </article>
+
+    <article class="scene" id="s2">
+      <div class="scene-top"><h3>The stack</h3><span class="time mono">0:05–0:13</span></div>
+      <div class="beats two">
+        <figure>
+          <div class="frame"><div class="safe" style="align-content:center"><div class="big">One vertical.<br>Five capabilities.</div></div></div>
+          <figcaption><span class="hold">3s</span>The promise, before the picture.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="trust"><span>05 Protect · Digital Trust</span></div><div class="safe stack"><div class="layer l4"><span>Platforms</span><small>04 Connect</small></div><div class="layer l3"><span>Enterprise Technology</span><small>03 Run</small></div><div class="layer l2"><span>Digital Foundation</span><small>02 Data &amp; AI</small></div><div class="layer l1"><span>Customer · Digital · Innovation</span><small>01 Shape</small></div></div></div>
+          <figcaption><span class="hold">5s</span>The layers stack up from the bottom, one per beat, then Protect draws around them. This is the map: each chapter starts by zooming into its layer and ends by pulling back.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="scene" id="s3">
+      <div class="scene-top"><h3>01 Shape · Customer, Digital &amp; Innovation</h3><span class="time mono">0:13–0:33</span></div>
+      <div class="beats">
+        <figure>
+          <div class="frame"><div class="chap">01 · Shape</div><div class="safe" style="align-content:center;gap:2.4cqw"><div class="big">Customer, Digital<br>&amp; Innovation</div><div class="line">We turn business needs into strategy, roadmaps and new value.</div></div></div>
+          <figcaption><span class="hold">5s</span>Chapter title.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="chap">01 · What we offer</div><div class="safe"><div class="tiles c3"><div class="tile">Customer<small>Experience, CX, commerce, CRM</small></div><div class="tile">Digital<small>Strategy, architecture, operating model</small></div><div class="tile">Innovation<small>Innovation management, tech M&amp;A</small></div></div></div></div>
+          <figcaption><span class="hold">5s</span>The three teams appear one at a time.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="chap">01 · 14 service lines</div><div class="safe"><div class="wall"><span>Experience Design</span><span>Listening &amp; Insights</span><span>CX Transformation</span><span>Digital Commerce &amp; Growth</span><span>CRM</span><span>Digital &amp; Technology Strategy</span><span>Enterprise Architecture</span><span>Value Realization</span><span>Operating Model</span><span>Digital Regulations</span><span>Digital Transformation</span><span>Innovation Management</span><span>Ecosystem Activation</span><span>Technology M&amp;A</span></div></div></div>
+          <figcaption><span class="hold">5s</span>The full list fills the screen. It shows breadth: viewers take it in at a glance and aren't expected to read every line.</figcaption>
+        </figure>
+      </div>
+      <dl><dt>Source</dt><dd>Slide 1. The deck names no clients for this capability, so the chapter ends on the service lines (5s) and the stack pull-back (5s).</dd></dl>
+    </article>
+
+    <article class="scene" id="s4">
+      <div class="scene-top"><h3>02 Data &amp; AI · Digital Foundation</h3><span class="time mono">0:33–0:53</span></div>
+      <div class="beats">
+        <figure>
+          <div class="frame"><div class="chap">02 · Data &amp; AI</div><div class="safe" style="align-content:center;gap:2.4cqw"><div class="big">Digital Foundation</div><div class="line">We make data and AI work, at scale and responsibly.</div></div></div>
+          <figcaption><span class="hold">5s</span>Chapter title.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="chap">02 · What we offer</div><div class="safe"><div class="tiles c2"><div class="tile">Data strategy &amp; governance</div><div class="tile">Data platforms &amp; lakehouse</div><div class="tile">AI readiness &amp; responsible AI</div><div class="tile hot">GenAI, AI factory &amp; agentic</div><div class="tile" style="grid-column:1/-1">Cloud foundation &amp; FinOps<small>Advise · Implement · Operate</small></div></div></div></div>
+          <figcaption><span class="hold">9s</span>Five offerings, one per beat (about 1.5s each, then hold). GenAI gets the pink accent.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="creds-head"><div class="mid">Trusted by</div></div><div class="safe" style="padding-top:12cqw"><div class="creds"><span class="cred">Aramco</span><span class="cred">SNB</span><span class="cred">SNBC</span><span class="cred">BSF</span><span class="cred">SAMA</span><span class="cred">CBUAE</span><span class="cred">ADHA</span><span class="cred">Emsteel</span><span class="cred">ANB</span></div></div></div>
+          <figcaption><span class="hold">6s</span>Credentials stamp in, in rows of three.</figcaption>
+        </figure>
+      </div>
+      <dl><dt>Source</dt><dd>Slides 4–5. Partners Informatica and Dataiku appear on the partners screen.</dd></dl>
+    </article>
+
+    <article class="scene" id="s5">
+      <div class="scene-top"><h3>03 Run · Enterprise Technology</h3><span class="time mono">0:53–1:13</span></div>
+      <div class="beats">
+        <figure>
+          <div class="frame"><div class="chap">03 · Run</div><div class="safe" style="align-content:center;gap:2.4cqw"><div class="big">Enterprise Technology</div><div class="line">We modernise the systems that run the enterprise.</div></div></div>
+          <figcaption><span class="hold">5s</span>Chapter title.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="chap">03 · What we offer</div><div class="safe"><div class="tiles c2"><div class="tile hot">ERP modernisation<small>ECC → S/4HANA · EBS → Fusion</small></div><div class="tile">EPM<small>OneStream · Anaplan</small></div><div class="tile">ERP &amp; EPM as-a-service<small>Consulting + managed services in one</small></div><div class="tile">Oracle dedicated cloud<small>For regulated &amp; sensitive workloads</small></div></div></div></div>
+          <figcaption><span class="hold">9s</span>Four offerings, one per beat. On the first tile, "ECC" and "EBS" are struck through and turn into the new names.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="creds-head"><div class="mid">Trusted by</div></div><div class="safe" style="padding-top:12cqw"><div class="creds"><span class="cred">Government ministries</span><span class="cred">STC</span><span class="cred">SAMI</span></div><div class="line" style="text-align:center;opacity:.85;margin-top:2cqw">Public sector · Defence · Health · Financial services · Energy</div></div></div>
+          <figcaption><span class="hold">6s</span>Credentials, then the sectors served.</figcaption>
+        </figure>
+      </div>
+      <dl><dt>Source</dt><dd>Slides 6–7. Partners SAP, Oracle, OneStream and Anaplan appear on the partners screen.</dd></dl>
+    </article>
+
+    <article class="scene" id="s6">
+      <div class="scene-top"><h3>04 Connect · Platforms</h3><span class="time mono">1:13–1:33</span></div>
+      <div class="beats">
+        <figure>
+          <div class="frame"><div class="chap">04 · Connect</div><div class="safe" style="align-content:center;gap:2.4cqw"><div class="big">Platforms</div><div class="line">We connect people, services and operations on ServiceNow.</div></div></div>
+          <figcaption><span class="hold">5s</span>Chapter title.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="chap">04 · What we offer</div><div class="safe"><div class="tiles c2"><div class="tile">Connected Government</div><div class="tile">Financial services resilience</div><div class="tile">Connected energy operations</div><div class="tile hot">AI at scale<small>Powered by KPMG 360</small></div><div class="tile" style="grid-column:1/-1">Risk &amp; cyber workflows</div></div></div></div>
+          <figcaption><span class="hold">9s</span>Five sector plays, one per beat.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="creds-head"><div class="mid">Trusted by</div></div><div class="safe" style="padding-top:12cqw"><div class="creds"><span class="cred">DGE</span><span class="cred">SRA</span><span class="cred">ADC</span><span class="cred">Sipchem</span></div></div></div>
+          <figcaption><span class="hold">6s</span>Credentials stamp in.</figcaption>
+        </figure>
+      </div>
+      <dl><dt>Source</dt><dd>Slides 8–9</dd></dl>
+    </article>
+
+    <article class="scene" id="s7">
+      <div class="scene-top"><h3>05 Protect · Digital Trust</h3><span class="time mono">1:33–1:53</span></div>
+      <div class="beats">
+        <figure>
+          <div class="frame"><div class="chap">05 · Protect</div><div class="safe" style="align-content:center;gap:2.4cqw"><div class="big">Digital Trust</div><div class="line">We protect every layer, against today's threats and tomorrow's.</div></div></div>
+          <figcaption><span class="hold">5s</span>Chapter title. The Protect outline glows around the stack behind it.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="chap">05 · What we offer</div><div class="safe"><div class="tiles c2"><div class="tile">Cyber strategy &amp; GRC</div><div class="tile">Identity &amp; cloud security</div><div class="tile">OT &amp; IoT security</div><div class="tile">Cyber resilience</div><div class="tile hot" style="grid-column:1/-1">AI security &amp; post-quantum cryptography</div></div></div></div>
+          <figcaption><span class="hold">9s</span>Five offerings, one per beat. AI security and post-quantum land last as "what's next".</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="creds-head"><div class="mid">Backed by KPMG global insight</div></div><div class="safe" style="padding-top:12cqw"><div class="creds"><span class="cred">Global OT Security Report</span><span class="cred">Global AI Insights</span><span class="cred">Cyber Considerations</span><span class="cred">CISO Connect</span></div></div></div>
+          <figcaption><span class="hold">6s</span>The deck names buyer roles (CISO, CRO, CTO), not clients, for this capability, so KPMG's global research stands in as proof.</figcaption>
+        </figure>
+      </div>
+      <dl><dt>Source</dt><dd>Slides 2–3. Partners on the partners screen: ServiceNow, Microsoft, SailPoint, Saviynt, Fortinet, Claroty, TribuTech, Quantum Gate.</dd></dl>
+    </article>
+
+    <article class="scene" id="s8">
+      <div class="scene-top"><h3>Partners</h3><span class="time mono">1:53–2:00</span></div>
+      <div class="beats one"><figure>
+        <div class="frame f-ink"><div class="safe"><div class="mid">Delivered on the platforms our clients run</div><div class="logos" style="display:grid"><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i></div></div></div>
+        <figcaption><span class="hold">7s</span>The logo wall fills in one row per beat. Logos come from slide 10 with duplicates removed, plus the partners named in each chapter.</figcaption>
+      </figure></div>
+    </article>
+
+    <article class="scene" id="s9">
+      <div class="scene-top"><h3>End</h3><span class="time mono">2:00–2:06</span></div>
+      <div class="beats one"><figure>
+        <div class="frame f-ink"><div class="safe" style="align-content:center;gap:2.6cqw"><div class="big">One vertical.<br>Every layer.</div><div class="line sky">Bring us into your next client conversation.</div><div class="line" style="opacity:.75">[Vertical lead name] · [email]</div></div><div class="logo">KPMG</div></div>
+        <figcaption><span class="hold">6s</span>The stack collapses into the KPMG logo, and the music resolves on the last frame.</figcaption>
+      </figure></div>
+    </article>
+  </section>
+
+  <section class="two-col">
+    <div class="card">
+      <h2>Reading rules for the edit</h2>
+      <ul>
+        <li><b>One idea per screen.</b> Each chapter repeats the same three screens: title, offer, credentials.</li>
+        <li><b>Few words.</b> Titles are 2–4 words and promise lines 12 words at most. Offer tiles are short labels, not sentences.</li>
+        <li><b>Long enough to read.</b> Every screen holds at least 5 seconds. Text stays still once it lands; only the arrival moves.</li>
+        <li><b>Large, high contrast.</b> White and sky blue on KPMG navy. Titles are at least 7% of frame width, and nothing is smaller than 3.2%, so it reads on a laptop and on a meeting-room screen.</li>
+        <li><b>Always know where you are.</b> The chapter number and name stay in the top corner, and the stack returns between chapters.</li>
+        <li><b>Music sets the pace.</b> An upbeat royalty-free corporate or tech track at about 110–120 BPM. Cuts and reveals land on the beat.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Still open</h2>
+      <ol>
+        <li><b>The end line</b> and the name and title to sign off.</li>
+        <li><b>Brand files</b> (optional): the KPMG logo SVG and the KPMG Bold font. Otherwise I'll take the logo from the deck and use a close substitute font.</li>
+        <li><b>Music:</b> I'll choose a royalty-free track and send it to you before rendering.</li>
+      </ol>
+      <h2 style="font-size:22px;margin-top:6px">Credentials used</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Chapter</th><th>From the deck</th></tr></thead>
+        <tbody>
+          <tr><td>02 Data &amp; AI</td><td>Aramco, SNB, SNBC, BSF, SAMA, CBUAE, ADHA, Emsteel, ANB</td></tr>
+          <tr><td>03 Run</td><td>Government ministries, STC, SAMI</td></tr>
+          <tr><td>04 Connect</td><td>DGE, SRA, ADC, Sipchem</td></tr>
+          <tr><td>01 Shape, 05 Protect</td><td>No clients named in the deck</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <footer>Draft 3 · built only from reference-decks/TEch Services 1.pptx · titles only, no voiceover · client names kept because the audience is internal.</footer>
+</div>

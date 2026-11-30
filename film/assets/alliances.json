@@ -1,0 +1,140 @@
+[
+ {
+  "name": "SailPoint",
+  "file": "assets/alliances/sailpoint.png",
+  "w": 1145,
+  "h": 240
+ },
+ {
+  "name": "ServiceNow",
+  "file": "assets/alliances/servicenow.png",
+  "w": 1672,
+  "h": 240
+ },
+ {
+  "name": "Saviynt",
+  "file": "assets/alliances/saviynt.png",
+  "w": 887,
+  "h": 240
+ },
+ {
+  "name": "OneTrust",
+  "file": "assets/alliances/onetrust.png",
+  "w": 1357,
+  "h": 240
+ },
+ {
+  "name": "Fortinet",
+  "file": "assets/alliances/fortinet.png",
+  "w": 2023,
+  "h": 240
+ },
+ {
+  "name": "Microsoft",
+  "file": "assets/alliances/microsoft.png",
+  "w": 1140,
+  "h": 240
+ },
+ {
+  "name": "Palo Alto Networks",
+  "file": "assets/alliances/palo-alto-networks.png",
+  "w": 1280,
+  "h": 240
+ },
+ {
+  "name": "Orbus Software",
+  "file": "assets/alliances/orbus-software.png",
+  "w": 399,
+  "h": 337
+ },
+ {
+  "name": "Apptio",
+  "file": "assets/alliances/apptio.png",
+  "w": 389,
+  "h": 240
+ },
+ {
+  "name": "LeanIX",
+  "file": "assets/alliances/leanix.png",
+  "w": 1083,
+  "h": 240
+ },
+ {
+  "name": "ITONICS",
+  "file": "assets/alliances/itonics.png",
+  "w": 1157,
+  "h": 240
+ },
+ {
+  "name": "Medallia",
+  "file": "assets/alliances/medallia.png",
+  "w": 1300,
+  "h": 240
+ },
+ {
+  "name": "Salesforce",
+  "file": "assets/alliances/salesforce.png",
+  "w": 342,
+  "h": 240
+ },
+ {
+  "name": "Google Cloud",
+  "file": "assets/alliances/google-cloud.png",
+  "w": 2035,
+  "h": 318
+ },
+ {
+  "name": "Informatica",
+  "file": "assets/alliances/informatica.png",
+  "w": 2522,
+  "h": 618
+ },
+ {
+  "name": "Databricks",
+  "file": "assets/alliances/databricks.png",
+  "w": 1520,
+  "h": 240
+ },
+ {
+  "name": "Oracle",
+  "file": "assets/alliances/oracle.png",
+  "w": 1846,
+  "h": 240
+ },
+ {
+  "name": "Snowflake",
+  "file": "assets/alliances/snowflake.png",
+  "w": 2560,
+  "h": 605
+ },
+ {
+  "name": "Dataiku",
+  "file": "assets/alliances/dataiku.png",
+  "w": 530,
+  "h": 240
+ },
+ {
+  "name": "SOL Systems",
+  "file": "assets/alliances/sol-systems.png",
+  "w": 375,
+  "h": 240
+ },
+ {
+  "name": "SAP",
+  "file": "assets/alliances/sap.png",
+  "w": 1718,
+  "h": 851
+ },
+ {
+  "name": "Anaplan",
+  "file": "assets/alliances/anaplan.png",
+  "w": 951,
+  "h": 240
+ },
+ {
+  "name": "OneStream",
+  "file": "assets/alliances/onestream.png",
+  "w": 1634,
+  "h": 240
+ }
+]

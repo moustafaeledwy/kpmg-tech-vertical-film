@@ -1,0 +1,7 @@
+out/
+film/out/
+film/events.json
+film/music/*.wav
+film/music/*.mp3
+film/stills/
+*.bak
